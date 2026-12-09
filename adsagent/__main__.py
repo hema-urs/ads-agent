@@ -1,5 +1,6 @@
 """Command line.
 
+  python -m adsagent demo [--fast]        guided walkthrough on the demo accounts (no keys needed)
   python -m adsagent init                 create tables
   python -m adsagent backfill [client]    pull the last 30 days (run once per new client)
   python -m adsagent hourly [client]      intraday check + alerts
@@ -74,6 +75,13 @@ def main(argv: list[str]) -> None:
         print(__doc__)
         return
     cmd, rest = argv[0], [a for a in argv[1:] if not a.startswith("--")]
+    if cmd == "demo":
+        from . import demo
+        demo.launch(argv[1:])
+    if cmd == "_demo":
+        from . import demo
+        demo.run(argv[1:])
+        return
     flags = {a for a in argv[1:] if a.startswith("--")}
     db.init_db()
     from . import collect, jobs

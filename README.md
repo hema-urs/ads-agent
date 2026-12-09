@@ -5,6 +5,10 @@ writes a daily client-ready summary with Claude, logs a row to Google Sheets, an
 suggests optimisations every week, and drafts campaigns. It changes an ad account only after a listed
 approver clicks Approve, within hard limits, and only once `WRITE_ENABLED=true`.
 
+
+**See it work in 2 minutes, no keys needed:** `python -m adsagent demo` (guided walkthrough on demo
+accounts; presenter notes in `docs/DEMO.md`).
+
 ## How it works
 
 ```

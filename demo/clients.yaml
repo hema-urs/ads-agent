@@ -1,0 +1,21 @@
+# Used only by `python -m adsagent demo`. Generated data, no real accounts.
+clients:
+  - id: acme
+    name: Acme Dental
+    timezone: Asia/Kolkata
+    currency: INR
+    slack_channel: "#client-acme"
+    sheet_id: ""                 # Google Sheet key for the daily log (optional)
+    accounts:
+      - platform: demo
+        account_id: acme-meta
+      - platform: demo
+        account_id: acme-google
+    thresholds:                  # optional; defaults in adsagent/config.py
+      cpl_spike_pct: 30
+    approvers: ["U0DEMO"]        # Slack user IDs who may approve changes (Phase 3)
+    brand:                       # used when drafting ad copy
+      tone: warm, reassuring, no jargon
+      usps: ["EMI from ₹1,999/month", "15+ years experience", "Same-day consultation"]
+      avoid: ["cheap", "painless guaranteed"]
+
