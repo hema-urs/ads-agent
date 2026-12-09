@@ -1,0 +1,14 @@
+# Draft a Meta campaign:  python -m adsagent draft acme briefs/example-meta.yaml
+platform: meta
+objective: leads
+daily_budget: 1000
+locations: ["Kolkata"]
+countries: ["IN"]
+age_min: 30
+age_max: 60
+landing_page: https://example.com/implants
+product: Dental implants
+offer: Free implant consultation and 3D scan this month
+audience: People with missing teeth who want a natural smile back
+interests: ["Dental implant", "Dentistry"]
+image_path: ./creatives/implants-1080.jpg   # or image_hash of an image already in the ad account

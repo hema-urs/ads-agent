@@ -1,0 +1,37 @@
+# One entry per client. Adding a client = adding a block here + sharing their accounts with you.
+# The "demo" platform uses generated data so you can run everything without API access.
+clients:
+  - id: acme
+    name: Acme Dental
+    timezone: Asia/Kolkata
+    currency: INR
+    slack_channel: "#client-acme"
+    sheet_id: ""                 # Google Sheet key for the daily log (optional)
+    accounts:
+      - platform: demo
+        account_id: acme-meta
+      - platform: demo
+        account_id: acme-google
+    thresholds:                  # optional; defaults in adsagent/config.py
+      cpl_spike_pct: 30
+    approvers: ["U0DEMO"]        # Slack user IDs who may approve changes (Phase 3)
+    brand:                       # used when drafting ad copy
+      tone: warm, reassuring, no jargon
+      usps: ["EMI from ₹1,999/month", "15+ years experience", "Same-day consultation"]
+      avoid: ["cheap", "painless guaranteed"]
+
+  # Real accounts look like this:
+  # - id: bluefit
+  #   name: BlueFit Gyms
+  #   timezone: Asia/Kolkata
+  #   currency: INR
+  #   slack_channel: "#client-bluefit"
+  #   approvers: ["U01ABCDEF"]              # Slack user IDs
+  #   meta_page_id: "1122334455"             # Facebook Page for drafted Meta ads
+  #   meta_pixel_id: "5566778899"            # for lead / sales objectives
+  #   accounts:
+  #     - platform: meta
+  #       account_id: "1234567890"          # without the act_ prefix
+  #       conversion_actions: ["lead", "offsite_conversion.fb_pixel_lead"]
+  #     - platform: google
+  #       account_id: "1234567890"          # customer id, digits only

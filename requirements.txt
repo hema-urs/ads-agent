@@ -1,0 +1,11 @@
+anthropic>=2.18
+sqlalchemy>=2.0
+psycopg[binary]>=3.2      # Postgres driver (SQLite works for local dev)
+apscheduler>=3.10,<4
+slack_sdk>=3.30
+slack_bolt>=1.20          # Slack Q&A bot
+pyyaml>=6
+facebook-business>=21.0   # Meta Marketing API
+google-ads>=27.0          # Google Ads API
+gspread>=6.0              # Google Sheets reports
+pytest>=8

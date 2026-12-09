@@ -1,0 +1,11 @@
+# Draft a Google Search campaign:  python -m adsagent draft acme briefs/example-google.yaml
+platform: google
+objective: leads
+daily_budget: 1500
+locations: ["Kolkata"]
+country: IN
+landing_page: https://example.com/implants
+product: Dental implants
+offer: Free implant consultation and 3D scan this month
+audience: Adults 35-65 with missing teeth, comparing clinics and prices
+keywords_hint: ["dental implants kolkata", "implant dentist", "tooth implant cost"]
