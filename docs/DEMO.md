@@ -32,7 +32,33 @@ key everything still runs, using rule-based wording and ad copy written in advan
 
 Make the terminal font large and the window wide (the Slack messages are long).
 
-## In the meeting
+## In the meeting: the dashboard (recommended)
+
+```bash
+python -m adsagent web
+```
+
+Your browser opens http://localhost:8000 (open it yourself if it doesn't). Everything runs on the demo
+accounts; each button calls the same code the real scheduler and Slack bot use. The dark panel on the right
+shows exactly what the agent posts in the client's Slack channel. Stop it with Ctrl+C; starting it again
+resets the demo.
+
+Suggested order (about 10 minutes):
+1. **Overview**: yesterday's numbers vs the 7-day average, spend chart, cost-per-lead chart (it jumps
+   on the last day: that's a planted problem).
+2. **Run hourly check** → Alerts: disapproved ad, overspend, tracking stopped. Click it again: nothing
+   repeats. **Backtest 30 days**: past problems it would have caught.
+3. **Run weekly analysis** → Suggestions in Issue / Data / Action / Impact with ₹ at stake. Click 👍/👎.
+4. On the fatigued ad, click **Try approving as someone not on the list** (refused), then **Approve**:
+   a dry run while Live writes is OFF.
+5. Turn **Live writes** ON (top right), approve the negative keywords; open **Ad account**: the
+   negatives are there. Click **+50%** on a campaign: blocked by the 20% rule. **+10%**: goes to approval.
+6. **Approvals**: approve the +10%, then **Undo** it.
+7. **Draft a campaign**: the Google ad preview, character counts, the headline dropped for "cheap".
+8. **Ask the agent** (needs the Claude key): "Why did our cost per lead go up yesterday?"
+9. **Audit log**: every step you just did, with who and when.
+
+## In the meeting: terminal version
 
 ```bash
 python -m adsagent demo

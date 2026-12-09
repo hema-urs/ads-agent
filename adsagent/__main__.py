@@ -1,6 +1,7 @@
 """Command line.
 
-  python -m adsagent demo [--fast]        guided walkthrough on the demo accounts (no keys needed)
+  python -m adsagent web [--port=8000]    demo dashboard in the browser at http://localhost:8000 (no keys needed)
+  python -m adsagent demo [--fast]        guided walkthrough on the demo accounts in the terminal
   python -m adsagent init                 create tables
   python -m adsagent backfill [client]    pull the last 30 days (run once per new client)
   python -m adsagent hourly [client]      intraday check + alerts
@@ -78,6 +79,13 @@ def main(argv: list[str]) -> None:
     if cmd == "demo":
         from . import demo
         demo.launch(argv[1:])
+    if cmd == "web":
+        from . import web
+        web.launch(argv[1:])
+    if cmd == "_web":
+        from . import web
+        web.serve(argv[1:])
+        return
     if cmd == "_demo":
         from . import demo
         demo.run(argv[1:])

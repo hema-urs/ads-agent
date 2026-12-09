@@ -4,3 +4,4 @@
 __pycache__/
 .pytest_cache/
 demo/demo.db
+demo/web.db

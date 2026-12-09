@@ -6,8 +6,8 @@ suggests optimisations every week, and drafts campaigns. It changes an ad accoun
 approver clicks Approve, within hard limits, and only once `WRITE_ENABLED=true`.
 
 
-**See it work in 2 minutes, no keys needed:** `python -m adsagent demo` (guided walkthrough on demo
-accounts; presenter notes in `docs/DEMO.md`).
+**See it work in 2 minutes, no keys needed:** `python -m adsagent web` opens a demo dashboard at
+http://localhost:8000 (`python -m adsagent demo` is the terminal version). Presenter notes: `docs/DEMO.md`.
 
 ## How it works
 
