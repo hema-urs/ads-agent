@@ -5,13 +5,13 @@ Meta, Google or Slack access, and it never touches a real account.
 
 ## Before the meeting (10 minutes, once)
 
-Install Python 3.12 or 3.13 from python.org first (on Windows, tick "Add python.exe to PATH").
+Install Python 3.13 (not 3.14 or newer: the Google Ads library does not support them yet). On Windows: `py install 3.13`, or the 3.13 installer from python.org with "Add python.exe to PATH" ticked.
 
 Windows (Command Prompt):
 ```bat
 git clone https://github.com/hema-urs/ads-agent
 cd ads-agent
-py -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 python -m adsagent demo --fast
