@@ -98,12 +98,19 @@ class Demo:
                            "conversions": t["conversions"], "cpl": t["cpl"]})
 
         def act(a):
+            p, b = a.payload, a.before
             return {"id": a.id, "bundle": a.bundle, "status": a.status, "type": a.type, "platform": a.platform,
+                    "level": a.level, "target": a.target_name, "target_id": a.target_id,
+                    "before": b.get("daily_budget"), "after": p.get("daily_budget"),
+                    "before_status": b.get("status"), "terms": [t.get("text") for t in p.get("terms", [])],
                     "text": actions.describe(a, c.currency), "result": a.result, "reason": a.reason,
-                    "by": a.proposed_by, "decided_by": a.decided_by}
+                    "by": a.proposed_by, "decided_by": a.decided_by,
+                    "created": a.created_at.strftime("%d %b %H:%M") if a.created_at else ""}
 
         return {
-            "client": {"name": c.name, "currency": c.currency, "channel": c.slack_channel},
+            "client": {"name": c.name, "currency": c.currency, "channel": c.slack_channel,
+                       "approvers": c.approvers, "limits": {k: c.thresholds[k] for k in (
+                           "max_budget_change_pct", "max_actions_per_day", "approval_valid_hours")}},
             "has_claude": self.has_claude, "write_enabled": config.WRITE_ENABLED,
             "yesterday": y.isoformat(), "today": today.isoformat(), "steps": sorted(self.steps_done),
             "report": report, "series": series, "summary": self.summary,
