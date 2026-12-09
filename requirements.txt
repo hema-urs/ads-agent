@@ -9,3 +9,4 @@ facebook-business>=21.0   # Meta Marketing API
 google-ads>=27.0          # Google Ads API
 gspread>=6.0              # Google Sheets reports
 pytest>=8
+tzdata            # time zones on Windows

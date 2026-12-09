@@ -5,11 +5,24 @@ Meta, Google or Slack access, and it never touches a real account.
 
 ## Before the meeting (10 minutes, once)
 
+Install Python 3.12 or 3.13 from python.org first (on Windows, tick "Add python.exe to PATH").
+
+Windows (Command Prompt):
+```bat
+git clone https://github.com/hema-urs/ads-agent
+cd ads-agent
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m adsagent demo --fast
+```
+
+Mac / Linux:
 ```bash
 git clone https://github.com/hema-urs/ads-agent && cd ads-agent
-python3 -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m adsagent demo --fast                          # dry run, check it works
+python -m adsagent demo --fast                          # check it works
 ```
 
 **Strongly recommended:** add a Claude API key (console.anthropic.com → API keys) to `.env` as
